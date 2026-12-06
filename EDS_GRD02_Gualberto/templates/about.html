@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Methodology{% endblock %}
+{% block content %}
+<div class="section-heading"><div><div class="eyebrow">PROJECT DOCUMENTATION · GRD-02</div><h1>Methodology</h1><p class="muted">How the application processes and presents transformer measurements.</p></div></div>
+<div class="panel prose">
+<h2>Research focus</h2><p>This project examines measured transformer thermal conditions alongside electrical loading. It focuses on ambient temperature, oil temperatures, HV hot-spot temperature, current, and voltage.</p>
+<h2>Dataset</h2><p>Primary file: <code>data/dataset.csv</code>, copied from Barug2025_sensordata.csv. The supplied file contains 8,592 hourly records from 2024-01-01 00:00 through 2024-12-31 23:00. The application expects the original column names and units to remain unchanged.</p>
+<h2>Proposed unique filter</h2><p>The initial configuration retains timestamps from January 1, 2024 inclusive to July 1, 2024 exclusive. Q1 and Q2 are compared. This subset/filter must be confirmed with the instructor before final research submission.</p>
+<h2>Cleaning and statistics</h2><p>Timestamps and numeric columns are standardized. Exact duplicate rows are removed. Rows missing required analysis fields are excluded from calculations. Descriptive statistics include count, mean, median, sample standard deviation, sample variance, skewness, range, IQR, and IQR outlier counts. Outlier flags are retained as flags rather than automatic exclusions.</p>
+<h2>Limitations</h2><p>The dataset columns do not provide a separate equipment identifier. Therefore, the current Q1-versus-Q2 comparison is a time-period comparison, not an equipment-to-equipment comparison. Correlation does not establish causation. Any operational threshold or claim of a transformer fault requires an appropriate engineering reference and validation.</p>
+<h2>Reproducibility</h2><p>Use the Run analysis button on the dashboard to regenerate tables, graphs, and animations from the source CSV. The generated outputs are stored locally under outputs/.</p>
+</div>
+{% endblock %}

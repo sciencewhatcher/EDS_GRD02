@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Dataset explorer{% endblock %}
+{% block content %}
+<div class="section-heading"><div><div class="eyebrow">PROTECTED DATA VIEW</div><h1>Dataset explorer</h1><p class="muted">Preview of the cleaned January–June 2024 analysis subset.</p></div><a class="btn secondary" href="{{ url_for('download_cleaned') }}">Download CSV ↓</a></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
+{% for row in preview %}<tr>{% for c in columns %}<td>{{ row[c] }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div><p class="tiny muted">Showing the first 15 rows only. Download the cleaned CSV for the complete retained subset.</p></div>
+{% endblock %}

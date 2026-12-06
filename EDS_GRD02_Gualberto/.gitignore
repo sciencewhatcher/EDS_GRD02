@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+instance/
+*.db
+outputs/*
+!outputs/static/.gitkeep
+!outputs/animations/.gitkeep
+!outputs/tables/.gitkeep

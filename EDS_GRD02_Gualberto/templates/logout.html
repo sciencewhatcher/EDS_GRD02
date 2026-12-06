@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign out{% endblock %}
+{% block content %}
+<section class="logout-card">
+  <div class="logout-icon">{% if logged_out %}✓{% else %}↗{% endif %}</div>
+  {% if logged_out %}
+    <div class="eyebrow">SESSION ENDED</div><h1>You have signed out.</h1><p class="muted">Your research session has ended. Protected pages will require you to sign in again.</p>
+    <a class="btn primary" href="{{ url_for('login') }}">Return to sign in</a>
+  {% else %}
+    <div class="eyebrow">END YOUR SESSION</div><h1>Sign out?</h1><p class="muted">You will need to sign in again to access the research dashboard.</p>
+    <form method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn primary" type="submit">Confirm sign out</button></form>
+    <a class="back-link" href="{{ url_for('dashboard') }}">Cancel and return to dashboard</a>
+  {% endif %}
+</section>
+{% endblock %}

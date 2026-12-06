@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="section-heading">
+  <div><div class="eyebrow">PROTECTED RESEARCH WORKSPACE · {{ topic_id }}</div><h1>Research dashboard</h1><p class="muted">Transformer thermal behavior and electrical operating measurements.</p></div>
+  <form method="POST" action="{{ url_for('refresh_analysis') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn primary" type="submit">↻ Run analysis</button></form>
+</div>
+{% if summary %}
+<div class="stat-cards">
+  <div class="stat-card"><small>ORIGINAL RECORDS</small><strong>{{ "{:,}".format(summary.dataset_rows_original) }}</strong><span>Full CSV dataset</span></div>
+  <div class="stat-card"><small>FILTERED RECORDS</small><strong>{{ "{:,}".format(summary.filtered_rows) }}</strong><span>January–June 2024</span></div>
+  <div class="stat-card"><small>FINAL OBSERVATIONS</small><strong>{{ "{:,}".format(summary.final_rows) }}</strong><span>After cleaning</span></div>
+  <div class="stat-card"><small>COMPARISON GROUPS</small><strong>{{ summary.groups|length }}</strong><span>Quarterly groups</span></div>
+</div>
+<div class="panel">
+  <div class="panel-heading"><div><div class="eyebrow">DATA PROCESSING</div><h2>Dataset and cleaning summary</h2></div><span class="tag">CSV · 2024</span></div>
+  <p><b>Proposed unique filter:</b> {{ summary.proposed_filter }}</p>
+  <p><b>Duplicate rows removed:</b> {{ summary.cleaning.duplicate_rows_removed }} · <b>Rows after cleaning:</b> {{ summary.cleaning.rows_after_cleaning }}</p>
+  <p class="muted">Missing values in required analysis columns are removed from the analysis subset. Outliers are flagged using the IQR rule and are not automatically deleted.</p>
+</div>
+<div class="panel">
+  <div class="panel-heading"><div><div class="eyebrow">DESCRIPTIVE STATISTICS</div><h2>Variable summary</h2></div><span class="tag">Sample statistics</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Variable</th><th>Count</th><th>Mean</th><th>Median</th><th>Std. dev.</th><th>Variance</th><th>IQR outliers</th></tr></thead><tbody>
+  {% for name, s in summary.statistics.items() %}<tr><td>{{ name }}</td><td>{{ s.count }}</td><td>{{ "%.3f"|format(s.mean) }}</td><td>{{ "%.3f"|format(s.median) }}</td><td>{{ "%.3f"|format(s.std_sample) }}</td><td>{{ "%.3f"|format(s.variance_sample) }}</td><td>{{ s.outlier_count_iqr }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <p class="tiny muted">Standard deviation and variance use the sample convention (ddof=1). Variance is expressed in squared units.</p>
+</div>
+<div class="two-col">
+  <div class="panel"><div class="eyebrow">CORRELATION</div><h2>Ambient vs hot-spot</h2>
+    {% if summary.correlation.pearson_r is not none %}<div class="big-number">{{ "%.4f"|format(summary.correlation.pearson_r) }}</div><p class="muted">Pearson correlation coefficient (r), n={{ summary.correlation.n }}.</p>{% else %}<p>Correlation is unavailable because the data do not contain sufficient variation.</p>{% endif %}
+    <p class="tiny muted">Correlation describes association, not causation.</p>
+  </div>
+  <div class="panel"><div class="eyebrow">GROUP COMPARISON</div><h2>Quarterly comparison</h2>
+    {% for group, values in summary.groups.items() %}<div class="group-line"><b>{{ group }}</b><span>{{ values.count }} records</span><strong>{{ "%.2f"|format(values.mean_hotspot_c) }} °C</strong></div>{% endfor %}
+  </div>
+</div>
+<div class="panel">
+  <div class="panel-heading"><div><div class="eyebrow">STATIC VISUALIZATIONS</div><h2>Research graphs</h2></div></div>
+  <div class="chart-grid">
+    {% for file, caption in [
+      ("01_hotspot_histogram.png","01 · HV hot-spot temperature distribution"),
+      ("02_ambient_vs_hotspot.png","02 · Ambient vs hot-spot temperature"),
+      ("03_temperature_boxplot.png","03 · Transformer temperature comparison")
+    ] %}
+    <figure class="chart-card"><img src="{{ url_for('protected_static_output', filename=file) }}" alt="{{ caption }}"><figcaption>{{ caption }}</figcaption></figure>
+    {% endfor %}
+  </div>
+</div>
+<div class="panel">
+  <div class="panel-heading"><div><div class="eyebrow">PLAYABLE DATA ANIMATIONS</div><h2>Time and observation progression</h2></div></div>
+  <div class="animation-box"><h3>Animation 1 · Temperature progression</h3><iframe src="{{ url_for('protected_animation', filename='01_temperature_progression.html') }}" loading="lazy"></iframe></div>
+  <div class="animation-box"><h3>Animation 2 · Current vs hot-spot observations</h3><iframe src="{{ url_for('protected_animation', filename='02_current_hotspot_reveal.html') }}" loading="lazy"></iframe></div>
+</div>
+<div class="download-row"><a class="btn secondary" href="{{ url_for('download_cleaned') }}">↓ Download cleaned dataset</a><a class="btn secondary" href="{{ url_for('analysis_view') }}">View dataset preview →</a></div>
+{% else %}
+<div class="panel"><h2>Analysis is not available yet</h2><p>Check that data/dataset.csv exists and that the required columns are present.</p></div>
+{% endif %}
+{% endblock %}

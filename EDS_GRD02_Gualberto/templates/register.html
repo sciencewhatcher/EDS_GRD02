@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_form_macros.html" import render_field %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-art"><div class="auth-orbit"></div><div class="auth-symbol">E<span>·</span></div><h2>Turn measurements<br>into insight.</h2><p>Create an account to explore transformer thermal and electrical data.</p></div>
+  <div class="auth-card"><div class="eyebrow">JOIN THE PLATFORM</div><h1>Create account</h1><p class="muted">Use a valid email and a password of at least 8 characters.</p>
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      {{ render_field(form.email) }}
+      {{ render_field(form.password) }}
+      {{ render_field(form.confirm_password) }}
+      {{ form.submit(class_="btn primary full") }}
+    </form>
+    <p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}

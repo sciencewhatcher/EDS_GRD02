@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> RESEARCH ANALYTICS PLATFORM · GRD-02</div>
+    <h1>Understanding<br><span>Transformer</span><br>Thermal Behavior.</h1>
+    <p>A data analytics web application for examining transformer temperature, electrical loading, and thermal variation using recorded sensor measurements.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="{{ url_for('register') }}">Get started <span>→</span></a>
+      <a class="btn secondary" href="{{ url_for('about') }}">Explore methodology</a>
+    </div>
+    <div class="hero-meta"><span>01 / MONITOR</span><span>02 / ANALYZE</span><span>03 / INTERPRET</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="core-card">
+      <div class="core-top"><span>TRANSFORMER / THERMAL</span><span class="live-dot">● DATA</span></div>
+      <div class="transformer">
+        <div class="coil coil-a"></div><div class="coil coil-b"></div><div class="coil coil-c"></div>
+        <div class="transformer-base"></div>
+      </div>
+      <div class="signal-line"></div>
+      <div class="metric-row"><div><small>ANALYSIS TOPIC</small><b>GRD-02</b></div><div><small>DATA PERIOD</small><b>2024</b></div></div>
+    </div>
+    <div class="float-chip chip-a">TEMPERATURE <b>°C</b></div>
+    <div class="float-chip chip-b">POWER TELEMETRY <b>↗</b></div>
+  </div>
+</section>
+<section class="feature-grid">
+  <article class="feature"><span>01</span><h3>Thermal monitoring</h3><p>Explore ambient, oil, and hot-spot temperature measurements.</p></article>
+  <article class="feature"><span>02</span><h3>Statistical analysis</h3><p>Review descriptive statistics, outliers, correlation, and groups.</p></article>
+  <article class="feature"><span>03</span><h3>Visual exploration</h3><p>View static charts and interactive data animations.</p></article>
+</section>
+{% endblock %}
